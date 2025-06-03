@@ -17,42 +17,54 @@ function indent(code: string, spaces: number) {
     .join("\n");
 }
 
-function compile(node: SymbolNode, level = 0): string {
-  switch (node.type) {
-    case "⟁": // Root
-      return node.children?.map((child) => compile(child, level)).join("\n\n") || "";
-    case "Ψ": { // Component declaration
-      const inputs = node.children || [];
-      // Auto-nest λ into Σ if present
-      const jsxBody = inputs.map((child) => {
-        if (child.type === "λ") {
-          // Skip λ for now unless it's inside Σ
-          return '';
-        }
-        // Attach λ to Σ if one exists
-        if (child.type === "Σ") {
-          const lambda = inputs.find((c) => c.type === "λ");
-          if (lambda) {
-            child.children = [...(child.children || []), lambda];
-          }
-        }
-        return compile(child, level + 1);
-      }).join("\n");
-      return `function ${node.name || "Component"}() {\n  return (\n    <div>\n${indent(jsxBody, 6)}\n    </div>\n  );\n}`;
-    }
-    case "Δ": // State/data block
-      return (node.fields || [])
-        .map((field) => `<input placeholder=\"${field}\" />`)
-        .join("\n");
-    case "Σ": { // Styling block
-      const inner = node.children?.map((child) => compile(child, level + 1)).join("\n") || '';
-      return `<div className=\"${node.theme || "theme"}\">\n${inner}\n</div>`;
-    }
-    case "λ": // Output/rendering trigger
-      return "{/* Render output here */}";
-    default:
-      return `/* Unknown symbol: ${node.type} */`;
+// Symbol registry for extensibility
+const glyphLibrary: Record<string, {
+  description: string;
+  compile: (node: SymbolNode, children: string[]) => string;
+}> = {
+  "⟁": {
+    description: "Root scope",
+    compile: (node, children) => children.join('\n'),
+  },
+  "Ψ": {
+    description: "Component definition",
+    compile: (node, children) =>
+      `function ${node.name || "Component"}() {\n  return (\n    <div>\n${indent(children.join('\n'), 6)}\n    </div>\n  );\n}`,
+  },
+  "Δ": {
+    description: "Input fields",
+    compile: (node) =>
+      (node.fields || []).map((f) => `<input placeholder=\"${f}\" />`).join('\n'),
+  },
+  "Σ": {
+    description: "Theme wrapper",
+    compile: (node, children) =>
+      `<div className=\"${node.theme || "theme"}\">\n${indent(children.join('\n'), 4)}\n</div>`,
+  },
+  "λ": {
+    description: "Render output trigger",
+    compile: () => "{/* Render output here */}",
+  },
+};
+
+function compile(node: SymbolNode): string {
+  const glyph = glyphLibrary[node.type];
+  // Special logic for Ψ: auto-nest λ into Σ if both are siblings
+  if (node.type === "Ψ" && node.children) {
+    const inputs = node.children;
+    const lambda = inputs.find((c) => c.type === "λ");
+    const children = inputs.map((child) => {
+      if (child.type === "λ") return '';
+      if (child.type === "Σ" && lambda) {
+        child.children = [...(child.children || []), lambda];
+      }
+      return compile(child);
+    });
+    return glyph.compile(node, children);
   }
+  // Default: compile children and pass to glyph
+  const children = node.children?.map(compile) || [];
+  return glyph?.compile ? glyph.compile(node, children) : `/* Unknown symbol: ${node.type} */`;
 }
 
 const SymbolCompiler: React.FC<{ ast: SymbolNode | null }> = ({ ast }) => {
