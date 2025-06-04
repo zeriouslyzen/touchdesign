@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo } from "react";
+import LivePreview from "./LivePreview";
 
 interface SymbolNode {
   type: string;
@@ -76,6 +77,12 @@ const SymbolCompiler: React.FC<{ ast: SymbolNode | null }> = ({ ast }) => {
       <pre className="bg-gray-900 text-green-200 rounded p-4 overflow-x-auto text-sm min-h-[120px]">
         {jsxCode || "// Output will appear here"}
       </pre>
+      {jsxCode && (
+        <>
+          <h2 className="mt-8 mb-2 text-lg font-bold text-white">Live Preview:</h2>
+          <LivePreview jsxCode={jsxCode} />
+        </>
+      )}
     </div>
   );
 };
