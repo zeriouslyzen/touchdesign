@@ -1,3 +1,39 @@
+# Symbolic UI-to-React Compiler
+
+A visual editor and compiler that allows users to construct symbolic JSON trees using custom glyphs (Φ, Ψ, Σ, Δ, etc.) and convert them into valid, readable React components (JSX).
+
+## How it Works
+
+- **Symbolic JSON Input:** Users define UI structure using a symbolic AST (Abstract Syntax Tree) with glyphs representing UI concepts (e.g., Ψ for component, Δ for inputs, Σ for theme, λ for render trigger).
+- **Glyph Library:** Each symbol is mapped to a compile function and description in a declarative registry, making the system extensible and self-documenting.
+- **Compiler:** The AST is compiled into valid, indented React JSX code.
+- **Live Preview:** The generated JSX is transpiled in-browser using Babel and rendered live, so users see both the code and the resulting UI instantly.
+- **Extensible:** New symbols can be added to the glyph library for custom UI logic.
+
+## License
+
+MIT License
+
+Copyright (c) 2024 Deshon Jackson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
