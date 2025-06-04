@@ -14,7 +14,7 @@ A visual editor and compiler that allows users to construct symbolic JSON trees 
 
 MIT License
 
-Copyright (c) 2024 Deshon Jackson
+Copyright (c) June 3rd, 2025 Jack Danger, The SpiritLink Project LLC
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
