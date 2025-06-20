@@ -1,0 +1,1 @@
+console.log("🜏 ADVERGENESIS ACCESS UTILITIES"); console.log("To reset access gate: localStorage.removeItem(\"advergenesis_access_granted\")"); console.log("To verify access: localStorage.getItem(\"advergenesis_access_granted\")"); console.log("Access key: SIGMA2025");
