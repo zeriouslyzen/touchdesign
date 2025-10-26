@@ -1,0 +1,41 @@
+# Elite Financial AI Oracle - Reinforcement Learning Requirements
+# Isolated RL dependencies
+
+# Core RL frameworks
+stable-baselines3>=2.0.0
+gymnasium>=1.0.0
+gym>=0.21.0
+
+# Multi-agent RL
+pettingzoo>=1.20.0
+ray[rllib]>=2.0.0
+ray[tune]>=2.0.0
+
+# Advanced RL algorithms
+tianshou>=0.5.0
+rl-baselines3-zoo>=2.0.0
+
+# Environment dependencies
+opencv-python>=4.5.0
+pygame>=2.0.0
+ale-py>=0.8.0
+
+# PyTorch for RL
+torch>=2.0.0,<3.0.0
+torchvision>=0.15.0,<1.0.0
+torchaudio>=2.0.0,<3.0.0
+
+# Data processing
+numpy>=1.20.0,<3.0.0
+pandas>=1.3.0
+scipy>=1.7.0
+
+# Visualization
+matplotlib>=3.5.0
+seaborn>=0.11.0
+tensorboard>=2.8.0
+
+# Utilities
+tqdm>=4.60.0
+cloudpickle>=2.0.0
+psutil>=5.8.0

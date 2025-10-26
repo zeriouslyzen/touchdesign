@@ -1,0 +1,62 @@
+# Quantum Computing Dependencies for ICEBURG Elite Financial AI
+# Core quantum computing frameworks
+pennylane==0.34.0
+pennylane-qiskit==0.34.0
+pennylane-cirq==0.34.0
+pennylane-lightning==0.34.0
+
+# PyTorch with quantum extensions
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+torchquantum>=0.1.0
+
+# CuQuantum for GPU acceleration (NVIDIA only)
+# Note: Install separately via conda: conda install -c nvidia cuquantum
+# cuquantum-python>=23.03.0
+
+# Qiskit for IBM Quantum integration
+qiskit>=0.45.0
+qiskit-aer>=0.13.0
+qiskit-optimization>=0.5.0
+qiskit-machine-learning>=0.7.0
+
+# Cirq for Google Quantum integration
+cirq>=1.2.0
+cirq-google>=1.2.0
+
+# Quantum machine learning
+qiskit-machine-learning>=0.7.0
+pennylane-qchem>=0.34.0
+
+# Numerical computing
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Optimization
+cvxpy>=1.3.0
+cvxopt>=1.3.0
+
+# Visualization
+matplotlib>=3.7.0
+plotly>=5.15.0
+seaborn>=0.12.0
+
+# Data processing
+pandas>=2.0.0
+polars>=0.20.0
+
+# Configuration
+pyyaml>=6.0
+configparser>=5.3.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+
+# Development
+jupyter>=1.0.0
+ipykernel>=6.25.0
+notebook>=6.5.0

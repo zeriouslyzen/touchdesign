@@ -1,0 +1,38 @@
+# Elite Financial AI Oracle - Quantum Computing Requirements
+# Isolated quantum computing dependencies
+
+# Core quantum frameworks
+pennylane>=0.43.0
+pennylane-lightning>=0.43.0
+
+# PyTorch for quantum machine learning
+torch>=2.0.0,<3.0.0
+torchvision>=0.15.0,<1.0.0
+torchaudio>=2.0.0,<3.0.0
+
+# Quantum computing libraries
+qiskit>=0.45.0
+qiskit-aer>=0.12.0
+qiskit-machine-learning>=0.7.0
+
+# Quantum optimization
+qiskit-optimization>=0.5.0
+qiskit-nature>=0.7.0
+
+# Quantum chemistry (for advanced applications)
+qiskit-nature>=0.7.0
+qiskit-algorithms>=0.2.0
+
+# Quantum machine learning
+pennylane-qiskit>=0.30.0
+pennylane-lightning-gpu>=0.43.0
+
+# Numerical computing
+numpy>=1.20.0,<3.0.0
+scipy>=1.7.0
+sympy>=1.9.0
+
+# Visualization
+matplotlib>=3.5.0
+plotly>=5.0.0
+seaborn>=0.11.0

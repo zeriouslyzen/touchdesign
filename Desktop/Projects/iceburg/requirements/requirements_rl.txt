@@ -1,0 +1,84 @@
+# Reinforcement Learning Dependencies for ICEBURG Elite Financial AI
+# Core RL frameworks
+stable-baselines3>=2.0.0
+ray[rllib]>=2.8.0
+gymnasium>=0.29.0
+pettingzoo>=1.24.0
+
+# Multi-agent RL
+marl-benchmarks>=0.1.0
+multi-agent-emergence-environments>=0.1.0
+
+# RL algorithms
+sb3-contrib>=2.0.0
+tianshou>=0.5.0
+
+# Environment frameworks
+gym>=0.26.0
+ale-py>=0.8.0
+atari-py>=0.2.0
+
+# Trading and financial environments
+finrl>=0.3.0
+gym-trading>=0.1.0
+trading-gym>=0.1.0
+
+# Deep learning frameworks
+torch>=2.0.0
+tensorflow>=2.13.0
+jax>=0.4.0
+jaxlib>=0.4.0
+
+# Optimization
+optuna>=3.3.0
+hyperopt>=0.2.7
+bayesian-optimization>=1.4.0
+
+# Visualization and analysis
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0
+wandb>=0.15.0
+tensorboard>=2.13.0
+
+# Data processing
+numpy>=1.24.0
+pandas>=2.0.0
+polars>=0.20.0
+scipy>=1.10.0
+
+# Financial data
+yfinance>=0.2.0
+alpha-vantage>=2.3.0
+polygon-api-client>=1.12.0
+ccxt>=4.0.0
+
+# Game theory and economics
+nashpy>=0.0.35
+gambit>=16.0.0
+networkx>=3.1.0
+
+# Statistical analysis
+statsmodels>=0.14.0
+scikit-learn>=1.3.0
+
+# Configuration and utilities
+pyyaml>=6.0
+configparser>=5.3.0
+tqdm>=4.65.0
+rich>=13.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+
+# Development
+jupyter>=1.0.0
+ipykernel>=6.25.0
+notebook>=6.5.0
+ipywidgets>=8.0.0
+
+# Performance monitoring
+psutil>=5.9.0
+memory-profiler>=0.61.0
